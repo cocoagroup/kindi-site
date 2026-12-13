@@ -150,8 +150,9 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px}
 .typing span{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:blink 1.2s infinite}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
 @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
-.inp{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
-.inp div{flex:1;height:42px;border-radius:999px;background:var(--soft);display:flex;align-items:center;padding:0 18px;font-size:13.5px;color:var(--faint)}
+.inp{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.inp div{flex:1;height:42px;border-radius:999px;background:var(--soft);display:flex;align-items:center;padding:0 18px;font-size:13.5px;color:var(--ink2);font-weight:500;transition:background .2s}
+.inp:hover div{background:var(--line)}
 .inp span{width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 
 /* expert */
@@ -227,7 +228,7 @@ footer nav a:hover{color:#fff}
       <a href="#temperament">기질 유형</a>
       <a href="#pricing">요금제</a>
     </div>
-    <a href="#pricing" class="btn btn-ink">무료로 시작하기</a>
+    <a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-ink">무료로 시작하기</a>
   </div>
 </nav>
 
@@ -238,7 +239,7 @@ footer nav a:hover{color:#fff}
       <h1>아이의 기질을 아는<br>친절한 AI 육아 상담<span>.</span></h1>
       <p>Kind Intelligence, Kindi. 아이의 기질(Kind)을 알고 친절하게(Kind) 답합니다. 이다랑 아동심리전문가의 17년 기질 육아 노하우를 담았습니다.</p>
       <div class="cta-row">
-        <a href="#temperament" class="btn btn-ink">무료로 기질 진단하기 <span class="arrow">→</span></a>
+        <a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-ink">무료로 기질 진단하기 <span class="arrow">→</span></a>
         <a href="#solution" class="btn btn-ghost">서비스 둘러보기</a>
       </div>
     </div>
@@ -300,7 +301,7 @@ footer nav a:hover{color:#fff}
       <button class="t green" aria-expanded="false"><span class="pl">+</span><div class="blk"></div><h4>초록 블록</h4><div class="lb">예민 · 섬세</div><div class="more"><div><p>감각이 예민하고 환경 자극에 민감하게 반응합니다. 세심하게 공감하고 자극적인 상황을 줄여주면 도움이 됩니다.</p></div></div></button>
       <button class="t pink" aria-expanded="false"><span class="pl">+</span><div class="blk"></div><h4>분홍 블록</h4><div class="lb">감성 · 공감</div><div class="more"><div><p>감수성이 풍부하고 다른 사람의 감정에 잘 공감합니다. 감정을 말로 표현하도록 돕고 안정적인 감정 환경을 만들어주세요.</p></div></div></button>
     </div>
-    <div style="margin-top:56px"><a href="#pricing" class="btn btn-ink">내 아이 기질 알아보기 <span class="arrow">→</span></a></div>
+    <div style="margin-top:56px"><a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-ink">내 아이 기질 알아보기 <span class="arrow">→</span></a></div>
   </div>
 </section>
 
@@ -316,7 +317,7 @@ footer nav a:hover{color:#fff}
         <li>일반론이 아닌 상황별 구체적 솔루션</li>
         <li>24시간 365일, 대기 없는 즉시 응답</li>
       </ul>
-      <a href="#pricing" class="btn btn-ink">지금 상담 시작하기 <span class="arrow">→</span></a>
+      <a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-ink">지금 상담 시작하기 <span class="arrow">→</span></a>
     </div>
     <div class="mock chat">
       <div class="mock-h">
@@ -325,7 +326,7 @@ footer nav a:hover{color:#fff}
         <div class="st"><span class="live"></span>온라인</div>
       </div>
       <div class="mock-b" id="chat"></div>
-      <div class="inp"><div>육아 고민을 입력해보세요 (데모)</div><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+      <a class="inp" href="https://kindi-app.sung-718.workers.dev/app"><div>실제 킨디에게 물어보기 →</div><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -363,14 +364,14 @@ footer nav a:hover{color:#fff}
         <div class="price">무료</div>
         <div class="d">시작 전 Kindi를 체험해보세요</div>
         <ul><li>기질 진단 1회</li><li>AI 상담 3회 체험</li><li>기질 결과 요약</li><li class="off">무제한 상담</li><li class="off">기질 리포트</li></ul>
-        <a href="#" class="btn btn-ghost">무료로 시작하기</a>
+        <a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-ghost">무료로 시작하기</a>
       </div>
       <div class="plan">
         <h3>Basic</h3>
         <div class="price">9,900<small>원/월</small></div>
         <div class="d">일상적인 육아 상담을 위한 플랜</div>
         <ul><li>기질 진단 무제한</li><li>AI 상담 무제한</li><li>기질 결과 상세 분석</li><li>상황별 육아 가이드</li><li class="off">월간 성장 리포트</li></ul>
-        <a href="#" class="btn btn-ghost">Basic 시작하기</a>
+        <a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-ghost">Basic 시작하기</a>
       </div>
       <div class="plan best">
         <span class="badge">추천</span>
@@ -378,7 +379,7 @@ footer nav a:hover{color:#fff}
         <div class="price">19,900<small>원/월</small></div>
         <div class="d">전문가 수준의 완전한 기질 육아 솔루션</div>
         <ul><li>Basic 기능 모두 포함</li><li>월간 기질 성장 리포트</li><li>형제 기질 비교 분석</li><li>연령별 발달 가이드</li><li>우선 응답</li></ul>
-        <a href="#" class="btn btn-white">Premium 시작하기</a>
+        <a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-white">Premium 시작하기</a>
       </div>
     </div>
   </div>
@@ -398,7 +399,7 @@ footer nav a:hover{color:#fff}
     <span class="dots"><i></i><i></i><i></i><i></i><i></i></span>
     <h2 class="reveal">아이를 이해하는<br>첫 번째 AI 파트너.</h2>
     <p>무료로 시작하고, 우리 아이의 기질을 알아보세요.</p>
-    <a href="#pricing" class="btn btn-white">무료 기질 진단 받기 <span class="arrow">→</span></a>
+    <a href="https://kindi-app.sung-718.workers.dev/app" class="btn btn-white">무료 기질 진단 받기 <span class="arrow">→</span></a>
   </div>
 </section>
 
@@ -407,8 +408,8 @@ footer nav a:hover{color:#fff}
     <a href="#" class="logo">Kindi <span class="dots"><i></i><i></i><i></i><i></i><i></i></span></a>
     <nav>
       <a href="#solution">서비스 소개</a>
-      <a href="#">이용약관</a>
-      <a href="#">개인정보처리방침</a>
+      <a href="https://kindi-app.sung-718.workers.dev/terms">이용약관</a>
+      <a href="https://kindi-app.sung-718.workers.dev/privacy">개인정보처리방침</a>
       <a href="https://darangclass.com" target="_blank" rel="noopener">다랑클래스</a>
       <a href="#">고객센터</a>
     </nav>
