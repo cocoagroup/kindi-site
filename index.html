@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindi — 기질 육아 AI 상담</title>
+<meta name="description" content="아이의 기질을 알고 친절하게 답하는 AI 육아 상담. 이다랑 아동심리전문가의 17년 기질 육아 노하우를 담았습니다.">
+<meta property="og:title" content="Kindi — 기질 육아 AI 상담">
+<meta property="og:description" content="Kind Intelligence · 친절한 AI 육아 상담">
+<meta property="og:url" content="https://kindi.kr/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#0b0b0c;--ink2:#3a3a3f;--mute:#77777f;--faint:#a6a6ad;
+  --line:#ececef;--soft:#f6f6f7;--bg:#fff;
+  --red:#ff4d4d;--blue:#3b7eff;--yellow:#ffc928;--green:#22c27a;--pink:#ff5fad;
+  --r:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:140px 0}
+@media(max-width:767px){section{padding:96px 0}}
+.kicker{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:18px;height:1px;background:currentColor}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:700;line-height:1.22;letter-spacing:-.035em}
+.lead{font-size:18px;color:var(--mute);margin-top:20px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#2a2a2e}
+.btn-ghost{color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-white{background:#fff;color:var(--ink)}
+.arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%}
+.dots i:nth-child(1){background:var(--red)}.dots i:nth-child(2){background:var(--blue)}.dots i:nth-child(3){background:var(--yellow)}.dots i:nth-child(4){background:var(--green)}.dots i:nth-child(5){background:var(--pink)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-color:var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.045em}
+.logo .dots i{width:6px;height:6px}
+.menu{display:none;gap:36px;font-size:14px;color:var(--ink2)}
+.menu a:hover{color:var(--ink)}
+@media(min-width:860px){.menu{display:flex}}
+nav .btn{height:40px;padding:0 18px;font-size:13.5px}
+
+/* hero */
+.hero{padding:180px 0 120px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(59,126,255,.07),rgba(255,201,40,.05) 55%,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:72px;align-items:center;position:relative}
+@media(min-width:980px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);padding:7px 14px 7px 12px;border:1px solid var(--line);border-radius:999px;margin-bottom:32px;background:#fff}
+.live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,194,122,.5);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(34,194,122,0)}100%{box-shadow:0 0 0 0 rgba(34,194,122,0)}}
+.hero h1{font-size:clamp(38px,5vw,62px);font-weight:800;line-height:1.1;letter-spacing:-.05em}
+.hero h1 span{color:var(--faint)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:28px 0 44px;max-width:470px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* hero chat mock */
+.mock{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 30px 80px -20px rgba(20,20,40,.18);overflow:hidden;max-width:420px;width:100%;justify-self:center}
+.mock-h{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.ava{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.ava .dots{gap:3px;flex-wrap:wrap;width:20px;justify-content:center}
+.ava .dots i{width:5px;height:5px}
+.mock-h b{font-size:15px;display:block;line-height:1.3}
+.mock-h small{font-size:12px;color:var(--mute)}
+.mock-h .st{margin-left:auto;font-size:12px;color:var(--green);display:flex;align-items:center;gap:6px;font-weight:500}
+.mock-b{padding:24px 22px 26px;display:flex;flex-direction:column;gap:12px;background:var(--soft)}
+.b{max-width:82%;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.55}
+.b.u{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.b.k{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink2)}
+.chip{display:flex;width:max-content;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff0f0;color:#d93636;margin-bottom:6px}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.mock-f{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.mock-f div{padding:16px 0;text-align:center}
+.mock-f div+div{border-left:1px solid var(--line)}
+.mock-f b{display:block;font-size:17px;font-weight:700;letter-spacing:-.03em}
+.mock-f span{font-size:11.5px;color:var(--mute)}
+
+/* problem */
+.soft{background:var(--soft)}
+.stats3{display:grid;grid-template-columns:1fr;margin-top:72px;border-top:1px solid #e2e2e6}
+@media(min-width:768px){.stats3{grid-template-columns:repeat(3,1fr)}}
+.stat{padding:40px 0;border-bottom:1px solid #e2e2e6}
+@media(min-width:768px){.stat{padding:44px 40px 8px 0;border-bottom:0}.stat+.stat{padding-left:40px;border-left:1px solid #e2e2e6}}
+.stat .n{font-size:clamp(36px,4vw,48px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.stat h3{font-size:17px;font-weight:600;margin:22px 0 10px}
+.stat p{font-size:15px;color:var(--mute)}
+
+/* features */
+.feat{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:72px}
+@media(min-width:768px){.feat{grid-template-columns:repeat(2,1fr)}}
+.f{background:#fff;padding:44px 40px;transition:background .25s}
+.f:hover{background:#fcfcfc}
+.f .no{font-size:13px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+.f h3{font-size:22px;font-weight:700;letter-spacing:-.03em;margin:28px 0 12px}
+.f p{font-size:15.5px;color:var(--mute);max-width:420px}
+.f .tag{display:inline-block;margin-top:22px;font-size:12.5px;font-weight:600;color:var(--ink2);padding:6px 12px;border-radius:999px;background:var(--soft)}
+
+/* temperament */
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:72px}
+@media(min-width:700px){.types{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.types{grid-template-columns:repeat(5,1fr)}}
+.t{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 22px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .25s,box-shadow .25s,transform .25s;align-self:start;position:relative}
+.t:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(0,0,0,.18)}
+.t.open{border-color:var(--c);box-shadow:0 18px 40px -20px var(--c)}
+.t .blk{width:44px;height:30px;border-radius:7px;background:var(--c);position:relative;margin-bottom:26px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.t .blk::before,.t .blk::after{content:"";position:absolute;top:-6px;width:12px;height:7px;border-radius:3px 3px 0 0;background:var(--c)}
+.t .blk::before{left:7px}.t .blk::after{right:7px}
+.t h4{font-size:16px;font-weight:700;letter-spacing:-.03em}
+.t .lb{font-size:13px;color:var(--mute);margin-top:4px}
+.t .pl{position:absolute;top:22px;right:20px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--mute);transition:transform .3s}
+.t.open .pl{transform:rotate(45deg)}
+.t .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.t.open .more{grid-template-rows:1fr}
+.t .more>div{overflow:hidden}
+.t .more p{font-size:13.5px;color:var(--ink2);line-height:1.65;padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
+.red{--c:var(--red)}.blue{--c:var(--blue)}.yellow{--c:var(--yellow)}.green{--c:var(--green)}.pink{--c:var(--pink)}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.center .kicker{justify-content:center}
+.center .kicker::before{display:none}
+
+/* demo */
+.split{display:grid;grid-template-columns:1fr;gap:72px;align-items:center}
+@media(min-width:980px){.split{grid-template-columns:1fr 1fr}}
+.ticks{margin:40px 0 44px;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink2)}
+.ticks li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.chat{max-width:none}
+.chat .mock-b{height:420px;overflow-y:auto;scroll-behavior:smooth}
+.chat .b{white-space:pre-line;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{display:flex;gap:4px;padding:16px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.inp{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.inp div{flex:1;height:42px;border-radius:999px;background:var(--soft);display:flex;align-items:center;padding:0 18px;font-size:13.5px;color:var(--faint)}
+.inp span{width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+
+/* expert */
+.dark{background:var(--ink);color:#fff}
+.dark .kicker{color:#8a8a92}
+.dark .lead{color:#9a9aa2}
+.dark h2 em{font-style:normal;color:#6e6e76}
+.ex{display:grid;grid-template-columns:1fr;gap:72px;align-items:end}
+@media(min-width:980px){.ex{grid-template-columns:1.1fr .9fr}}
+.ex-stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:56px;border-top:1px solid #26262b}
+.ex-stats div{padding:28px 0 0}
+.ex-stats b{display:block;font-size:34px;font-weight:700;letter-spacing:-.04em}
+.ex-stats span{font-size:14px;color:#8a8a92}
+.card-ex{border:1px solid #26262b;border-radius:28px;padding:44px;background:linear-gradient(180deg,#141416,#0f0f11)}
+.card-ex .ph{width:64px;height:64px;border-radius:20px;background:#1e1e22;display:grid;place-items:center;margin-bottom:28px}
+.card-ex .ph .dots{flex-wrap:wrap;width:34px;justify-content:center;gap:4px}
+.card-ex h3{font-size:28px;font-weight:700;letter-spacing:-.04em}
+.card-ex p{font-size:15px;color:#8a8a92;margin:6px 0 28px}
+.card-ex ul{display:flex;flex-wrap:wrap;gap:8px}
+.card-ex li{font-size:13px;color:#c9c9cf;padding:7px 14px;border-radius:999px;border:1px solid #2c2c31}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:72px;align-items:stretch}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-radius:24px;padding:40px 36px;display:flex;flex-direction:column;background:#fff;position:relative}
+.plan.best{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan .badge{position:absolute;top:36px;right:32px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:#fff;color:var(--ink)}
+.plan h3{font-size:16px;font-weight:600;color:var(--mute)}
+.plan.best h3{color:#9a9aa2}
+.plan .price{font-size:44px;font-weight:700;letter-spacing:-.05em;margin:14px 0 6px;line-height:1.1}
+.plan .price small{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:4px}
+.plan .d{font-size:14.5px;color:var(--mute);padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.plan.best .d{color:#9a9aa2;border-color:#26262b}
+.plan ul{display:grid;gap:13px;flex:1;margin-bottom:36px}
+.plan li{font-size:15px;display:flex;gap:12px;align-items:center;color:var(--ink2)}
+.plan.best li{color:#d8d8dd}
+.plan li::before{content:"";width:16px;height:16px;flex-shrink:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan.best li::before{filter:invert(1)}
+.plan li.off{color:var(--faint);text-decoration:line-through;text-decoration-color:#d5d5da}
+.plan li.off::before{opacity:.3}
+.plan .btn{width:100%}
+.plan .btn-ghost{background:var(--soft);border-color:transparent}
+.plan .btn-ghost:hover{background:var(--line)}
+
+/* numbers */
+.nums{padding:88px 0;border-top:1px solid var(--line)}
+.nums .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px}
+@media(min-width:768px){.nums .wrap{grid-template-columns:repeat(4,1fr)}}
+.nums b{display:block;font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.nums span{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+
+/* cta */
+.final{padding:160px 0;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(36px,6vw,68px);line-height:1.12;letter-spacing:-.05em}
+.final p{font-size:18px;color:#9a9aa2;margin:24px 0 48px}
+.final .dots{margin-bottom:36px}
+.final .dots i{width:10px;height:10px}
+footer{background:var(--ink);color:#8a8a92;border-top:1px solid #1d1d21;padding:40px 0;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+footer .logo{color:#fff;font-size:18px}
+footer nav{position:static;border:0;display:flex;flex-wrap:wrap;gap:24px}
+footer nav a:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav id="top">
+  <div class="wrap">
+    <a href="#" class="logo">Kindi <span class="dots"><i></i><i></i><i></i><i></i><i></i></span></a>
+    <div class="menu">
+      <a href="#problem">문제 인식</a>
+      <a href="#solution">기능 소개</a>
+      <a href="#temperament">기질 유형</a>
+      <a href="#pricing">요금제</a>
+    </div>
+    <a href="#pricing" class="btn btn-ink">무료로 시작하기</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill"><span class="live"></span>지금 바로 기질 상담 가능</div>
+      <h1>아이의 기질을 아는<br>친절한 AI 육아 상담<span>.</span></h1>
+      <p>Kind Intelligence, Kindi. 아이의 기질(Kind)을 알고 친절하게(Kind) 답합니다. 이다랑 아동심리전문가의 17년 기질 육아 노하우를 담았습니다.</p>
+      <div class="cta-row">
+        <a href="#temperament" class="btn btn-ink">무료로 기질 진단하기 <span class="arrow">→</span></a>
+        <a href="#solution" class="btn btn-ghost">서비스 둘러보기</a>
+      </div>
+    </div>
+    <div class="mock reveal" aria-hidden="true">
+      <div class="mock-h">
+        <div class="ava"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div><b>Kindi AI</b><small>이다랑 선생님 지식 기반</small></div>
+        <div class="st"><span class="live"></span>온라인</div>
+      </div>
+      <div class="mock-b">
+        <div class="b u">아이가 자꾸 떼를 써요</div>
+        <div class="b k"><div class="chip">빨강 기질</div><br style="display:none">에너지가 큰 아이예요. 규칙은 지키되 <b>선택지</b>를 주는 게 핵심이에요.</div>
+      </div>
+      <div class="mock-f">
+        <div><b>70만+</b><span>분석 데이터</span></div>
+        <div><b>5분</b><span>기질 진단</span></div>
+        <div><b>24/7</b><span>즉시 상담</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem" class="soft">
+  <div class="wrap">
+    <div class="kicker">문제 인식</div>
+    <h2 class="reveal">지금 이 순간, 전문가에게<br>물어보고 싶은데.</h2>
+    <p class="lead">육아 고민이 있어도 전문 상담을 받기엔 현실의 벽이 너무 높습니다.</p>
+    <div class="stats3">
+      <div class="stat reveal"><div class="n">2~3주</div><h3>상담 대기 시간</h3><p>고민은 지금 당장인데, 전문가 상담 예약은 몇 주씩 기다려야 합니다.</p></div>
+      <div class="stat reveal"><div class="n">5~15만원</div><h3>1회 상담 비용</h3><p>궁금할 때마다 매번 상담받기엔 경제적 부담이 큽니다.</p></div>
+      <div class="stat reveal"><div class="n">센터 방문</div><h3>장소와 시간의 제약</h3><p>예약 시간을 맞추고 아이와 센터를 찾는 것 자체가 큰일입니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <div class="kicker">솔루션</div>
+    <h2 class="reveal">Kindi가 해결합니다.</h2>
+    <p class="lead">전문가의 지식을 AI로 구현해, 언제 어디서나 바로 쓰는 기질 육아 상담 파트너를 만들었습니다.</p>
+    <div class="feat">
+      <div class="f"><div class="no">01</div><h3>AI 기질 진단</h3><p>5분 대화형 질문으로 아이의 기질 블록을 분석합니다. 이다랑 선생님의 70만 건 데이터를 기반으로 합니다.</p><span class="tag">5분 완성</span></div>
+      <div class="f"><div class="no">02</div><h3>기질 맞춤 조언</h3><p>일반적인 육아 정보가 아니라, 우리 아이의 기질 프로파일에 맞춘 개인화 가이드를 드립니다.</p><span class="tag">개인화 추천</span></div>
+      <div class="f"><div class="no">03</div><h3>24/7 즉시 상담</h3><p>새벽에도, 지금 이 순간에도 바로 상담할 수 있습니다. 기다림 없이 즉시 응답합니다.</p><span class="tag">대기 없음</span></div>
+      <div class="f"><div class="no">04</div><h3>상황별 가이드</h3><p>훈육, 사회성, 정서 조절, 형제 갈등, 학습 습관까지 상황에 맞는 구체적인 대응법을 안내합니다.</p><span class="tag">실전 육아</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="temperament" class="soft">
+  <div class="wrap center">
+    <div class="kicker">기질 유형</div>
+    <h2 class="reveal">우리 아이의 기질은?</h2>
+    <p class="lead">이다랑 선생님이 연구한 다섯 가지 기질 블록. 타고난 성향을 이해하면 육아가 쉬워집니다. 카드를 눌러보세요.</p>
+    <div class="types">
+      <button class="t red" aria-expanded="false"><span class="pl">+</span><div class="blk"></div><h4>빨강 블록</h4><div class="lb">활동적 · 도전적</div><div class="more"><div><p>에너지가 넘치고 도전을 좋아합니다. 욕구가 바로 채워지지 않으면 강하게 표현해요. 규칙과 함께 선택지를 주는 육아가 효과적입니다.</p></div></div></button>
+      <button class="t blue" aria-expanded="false"><span class="pl">+</span><div class="blk"></div><h4>파랑 블록</h4><div class="lb">신중 · 조심성</div><div class="more"><div><p>새로운 환경이나 변화에 시간이 필요합니다. 미리 예고하고 충분한 준비 시간을 주세요. 강요보다 기다림이 중요해요.</p></div></div></button>
+      <button class="t yellow" aria-expanded="false"><span class="pl">+</span><div class="blk"></div><h4>노랑 블록</h4><div class="lb">사교적 · 밝음</div><div class="more"><div><p>친구를 좋아하고 사람 사이에서 에너지를 얻어요. 감정 표현이 풍부하고 인정받는 것을 중요하게 여깁니다. 공감과 칭찬이 효과적이에요.</p></div></div></button>
+      <button class="t green" aria-expanded="false"><span class="pl">+</span><div class="blk"></div><h4>초록 블록</h4><div class="lb">예민 · 섬세</div><div class="more"><div><p>감각이 예민하고 환경 자극에 민감하게 반응합니다. 세심하게 공감하고 자극적인 상황을 줄여주면 도움이 됩니다.</p></div></div></button>
+      <button class="t pink" aria-expanded="false"><span class="pl">+</span><div class="blk"></div><h4>분홍 블록</h4><div class="lb">감성 · 공감</div><div class="more"><div><p>감수성이 풍부하고 다른 사람의 감정에 잘 공감합니다. 감정을 말로 표현하도록 돕고 안정적인 감정 환경을 만들어주세요.</p></div></div></button>
+    </div>
+    <div style="margin-top:56px"><a href="#pricing" class="btn btn-ink">내 아이 기질 알아보기 <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="kicker">상담 미리보기</div>
+      <h2 class="reveal">Kindi는 이렇게<br>답해드려요.</h2>
+      <p class="lead">기질 데이터를 바탕으로 아이에게 꼭 맞는 조언을 바로 드립니다.</p>
+      <ul class="ticks">
+        <li>아이의 기질 프로파일 기반 개인화 답변</li>
+        <li>이다랑 선생님의 전문 지식으로 학습된 AI</li>
+        <li>일반론이 아닌 상황별 구체적 솔루션</li>
+        <li>24시간 365일, 대기 없는 즉시 응답</li>
+      </ul>
+      <a href="#pricing" class="btn btn-ink">지금 상담 시작하기 <span class="arrow">→</span></a>
+    </div>
+    <div class="mock chat">
+      <div class="mock-h">
+        <div class="ava"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div><b>Kindi AI</b><small>이다랑 선생님 지식 기반</small></div>
+        <div class="st"><span class="live"></span>온라인</div>
+      </div>
+      <div class="mock-b" id="chat"></div>
+      <div class="inp"><div>육아 고민을 입력해보세요 (데모)</div><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap ex">
+    <div>
+      <div class="kicker">전문가 소개</div>
+      <h2 class="reveal">이다랑 선생님의 17년을<br><em>Kindi에 담았습니다.</em></h2>
+      <p class="lead">단순한 챗봇이 아닙니다. 대한민국 대표 아동심리전문가 이다랑 선생님의 기질 육아 철학과 17년 임상 노하우를 AI로 구현했습니다.</p>
+      <div class="ex-stats">
+        <div><b>70만+</b><span>기질 분석 데이터</span></div>
+        <div><b>51K</b><span>@growingmom 팔로워</span></div>
+        <div><b>8권+</b><span>기질 육아 전문 저서</span></div>
+        <div><b>특허</b><span>기질 육아 특허 보유</span></div>
+      </div>
+    </div>
+    <div class="card-ex reveal">
+      <div class="ph"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <h3>이다랑</h3>
+      <p>아동심리전문가 · 기질 육아 연구자</p>
+      <ul><li>아동심리학 전문가</li><li>기질 육아 특허</li><li>저서 8권+</li><li>@growingmom</li><li>다랑클래스 운영</li><li>70만 건 데이터</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap center">
+    <div class="kicker">요금제</div>
+    <h2 class="reveal">합리적인 가격으로<br>전문가 수준의 상담을.</h2>
+    <p class="lead">1회 전문 상담 비용으로 한 달 동안 무제한 이용하세요.</p>
+    <div class="plans" style="text-align:left">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">무료</div>
+        <div class="d">시작 전 Kindi를 체험해보세요</div>
+        <ul><li>기질 진단 1회</li><li>AI 상담 3회 체험</li><li>기질 결과 요약</li><li class="off">무제한 상담</li><li class="off">기질 리포트</li></ul>
+        <a href="#" class="btn btn-ghost">무료로 시작하기</a>
+      </div>
+      <div class="plan">
+        <h3>Basic</h3>
+        <div class="price">9,900<small>원/월</small></div>
+        <div class="d">일상적인 육아 상담을 위한 플랜</div>
+        <ul><li>기질 진단 무제한</li><li>AI 상담 무제한</li><li>기질 결과 상세 분석</li><li>상황별 육아 가이드</li><li class="off">월간 성장 리포트</li></ul>
+        <a href="#" class="btn btn-ghost">Basic 시작하기</a>
+      </div>
+      <div class="plan best">
+        <span class="badge">추천</span>
+        <h3>Premium</h3>
+        <div class="price">19,900<small>원/월</small></div>
+        <div class="d">전문가 수준의 완전한 기질 육아 솔루션</div>
+        <ul><li>Basic 기능 모두 포함</li><li>월간 기질 성장 리포트</li><li>형제 기질 비교 분석</li><li>연령별 발달 가이드</li><li>우선 응답</li></ul>
+        <a href="#" class="btn btn-white">Premium 시작하기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nums">
+  <div class="wrap">
+    <div><b>70만+</b><span>기질 분석 누적 데이터</span></div>
+    <div><b>51K</b><span>SNS 팔로워 (@growingmom)</span></div>
+    <div><b>8권+</b><span>전문 저서</span></div>
+    <div><b>24/7</b><span>상담 가능 시간</span></div>
+  </div>
+</div>
+
+<section class="dark final">
+  <div class="wrap">
+    <span class="dots"><i></i><i></i><i></i><i></i><i></i></span>
+    <h2 class="reveal">아이를 이해하는<br>첫 번째 AI 파트너.</h2>
+    <p>무료로 시작하고, 우리 아이의 기질을 알아보세요.</p>
+    <a href="#pricing" class="btn btn-white">무료 기질 진단 받기 <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="logo">Kindi <span class="dots"><i></i><i></i><i></i><i></i><i></i></span></a>
+    <nav>
+      <a href="#solution">서비스 소개</a>
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="https://darangclass.com" target="_blank" rel="noopener">다랑클래스</a>
+      <a href="#">고객센터</a>
+    </nav>
+    <div>© 2026 Kindi. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('top');
+  function onScroll(){nav.classList.toggle('solid',scrollY>8)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  document.querySelectorAll('.t').forEach(function(c){
+    c.addEventListener('click',function(){var o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)});
+  });
+
+  var io='IntersectionObserver' in window;
+  var rv=document.querySelectorAll('.reveal');
+  if(io){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target)}})},{threshold:.15});rv.forEach(function(r){ob.observe(r)})}
+  else rv.forEach(function(r){r.classList.add('in')});
+
+  var convo=[
+    ['k','안녕하세요! 저는 Kindi AI예요. 이다랑 선생님의 기질 육아 전문 지식으로 학습했어요. 어떤 고민이 있으신가요?'],
+    ['u','아이가 자꾸 떼를 써서 힘들어요'],
+    ['k','아이의 기질 프로파일을 보니 빨강 블록이 높네요.\n\n빨강 기질 아이는 에너지가 넘쳐서, 욕구가 바로 채워지지 않으면 강하게 표현하곤 해요. 아이의 잘못이 아니라 타고난 기질이에요.'],
+    ['u','그럼 어떻게 해야 하나요?'],
+    ['k','세 단계로 접근해보세요.\n\n① 감정 먼저 인정하기\n"많이 하고 싶었구나, 그랬겠다"\n\n② 규칙은 단호하게\n흔들리지 않는 일관성이 핵심이에요.\n\n③ 대안 제시하기\n"이건 안 되지만, 이건 어때?"\n\n빨강 기질 아이에게는 선택지를 주는 게 정말 효과적이에요.']
+  ];
+  var box=document.getElementById('chat'),go=false;
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function add(cls,text,html){var d=document.createElement('div');d.className='b '+cls;if(html)d.innerHTML=html;else d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+  async function run(){
+    for(var i=0;i<convo.length;i++){
+      await wait(i?1100:400);
+      if(convo[i][0]==='k'){var t=add('k typing','', '<span></span><span></span><span></span>');await wait(Math.min(convo[i][1].length*14,1700));t.remove()}
+      add(convo[i][0],convo[i][1]);
+      await wait(700);
+    }
+  }
+  if(io){var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!go){go=true;o2.disconnect();run()}},{threshold:.35});o2.observe(box)}else run();
+})();
+</script>
+</body>
+</html>
